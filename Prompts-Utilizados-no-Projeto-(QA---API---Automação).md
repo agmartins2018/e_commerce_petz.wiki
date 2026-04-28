@@ -59,7 +59,7 @@ Me mostre um Swagger completo com schema de Order reutilizável usando component
 ---
 
 ## 🧪 7. Prompt – Contract Testing
-Validar automaticamente se a API segue o Swagger utilizando Jest
+Validar automaticamente se a API segue o Swagger utilizando
 
 ---
 
@@ -92,41 +92,19 @@ Monte uma automação de testes utilizando Cypress para essa API
 
 👉 Resultado:
 
-Login automático
-Teste de fluxo completo (order lifecycle)
-Uso de token JWT
-Estrutura de testes E2E
+* Login automático
+* Teste de fluxo completo (order lifecycle)
+* Uso de token JWT
+* Estrutura de testes E2E
 
 ---
 
-## 🧪 11. Prompt – Contract Test com Jest
-Quais arquivos são necessários para criar um teste de contrato com Jest?
-Crie um teste de contrato com Jest baseado na minha API
-
-👉 Resultado:
-
-* Integração com Swagger
-* Validação de response
-* Testes automatizados de contrato
-
----
-
-## 🧠 12. Prompt – Debug Jest
-
-TypeError: jestOpenAPI is not a function
-Your test suite must contain at least one test
-
-👉 Resultado:
-
-Correção de setup do Jest
-Configuração correta do jest-openapi
-
-🔄 13. Prompt – Evolução do fluxo
+🔄 11. Prompt – Evolução do fluxo
 Adicione endpoints GET para listar pedidos e buscar por ID
 
 ---
 
-## 🧪 14. Prompt – Erros de negócio
+## 🧪 12. Prompt – Erros de negócio
 Pedido não pode ir para checkout
 Pedido inválido
 
@@ -137,7 +115,7 @@ Ajuste de fluxo de estados
 
 ---
 
-## 🧩 15. Prompt – Integração com Robot Framework (MCP)
+## 🧩 13. Prompt – Integração com Robot Framework (MCP)
 mcp + robotframework + testes automatizados
 
 👉 Resultado:
