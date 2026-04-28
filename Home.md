@@ -147,43 +147,68 @@ Ou:
 
 🧪 Exemplo de Teste k6 (orders)
 📁 performance/orders.test.js
+
 import http from 'k6/http'
+
 import { check, sleep } from 'k6'
 
 export const options = {
+
   vus: 10, // usuários virtuais
+
   duration: '10s'
 }
 
 export default function () {
 
   // LOGIN
+
   const loginRes = http.post('http://localhost:3000/auth/login', JSON.stringify({
+
     username: 'admin',
+
     password: '123'
+
   }), {
+
     headers: { 'Content-Type': 'application/json' }
+
   })
 
   const token = JSON.parse(loginRes.body).token
 
   // CRIAR PEDIDO
+
   const res = http.post('http://localhost:3000/orders',
+
     JSON.stringify({
+
       amount: 100,
+
       description: 'Teste performance'
+
     }),
+
     {
+
       headers: {
+
         'Content-Type': 'application/json',
+
         'Authorization': `Bearer ${token}`
+
       }
+
     }
+
   )
 
   check(res, {
+
     'status 200': (r) => r.status === 200,
+
     'tempo < 500ms': (r) => r.timings.duration < 500
+
   })
 
   sleep(1)
@@ -218,9 +243,65 @@ Você pode evoluir para:
 Exemplo:
 
 export const options = {
-  stages: [
+ 
+ stages: [
+
     { duration: '10s', target: 10 },
+
     { duration: '20s', target: 50 },
+
     { duration: '10s', target: 0 }
+
   ]
+
 }
+
+---
+
+💡 Inovação e Valor de Mercado
+
+Este projeto entrega algo que o mercado busca fortemente:
+
+🔥 Diferenciais
+
+✔ API + QA completo (não só backend)
+✔ Contract Testing integrado
+✔ Performance Testing com k6
+✔ Arquitetura baseada em boas práticas
+✔ Simulação real de fluxo de e-commerce
+
+---
+
+📈 Valor profissional
+
+Esse projeto demonstra:
+
+* Maturidade em QA
+* Conhecimento de automação moderna
+* Experiência com APIs REST
+* Capacidade de trabalhar com qualidade em escala
+
+---
+
+🚀 Possíveis evoluções
+
+* Integração com CI/CD (GitHub Actions)
+* Testes em pipeline automatizado
+* Monitoramento (Grafana + k6)
+* Banco de dados real (PostgreSQL)
+* Testes de segurança
+
+---
+
+🧠 Conclusão
+
+Este projeto não é apenas uma API.
+
+👉 É um ecossistema completo de qualidade de software, cobrindo:
+
+* Funcionalidade
+* Contrato
+* Fluxo
+* Performance
+
+
