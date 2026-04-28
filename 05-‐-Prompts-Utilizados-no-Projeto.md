@@ -11,7 +11,7 @@ Este documento descreve os principais prompts utilizados para construção de:
 
 ---
 
-## 🧠 1. Prompt – Criação da API base
+## 🧠 Prompt – Criação da API base
 Crie uma API de e-commerce em Node.js com Express contendo:
 - autenticação com JWT
 - endpoints de pedidos (orders)
@@ -20,13 +20,13 @@ Crie uma API de e-commerce em Node.js com Express contendo:
 
 ---
 
-## 🔐 2. Prompt – Autenticação JWT
+## 🔐 Prompt – Autenticação JWT
 Implemente autenticação JWT com endpoint /auth/login,
 retornando um token válido para username "admin" e password "123"
 
 ---
 
-## 📦 3. Prompt – Fluxo de pedidos
+## 📦 Prompt – Fluxo de pedidos
 Construa uma API onde por meio da geração de pedidos é possível:
 - criar pedido
 - fazer checkout
@@ -37,7 +37,7 @@ com validação de estados
 
 ---
 
-## 🧩 4. Prompt – Estrutura estilo projeto GitHub
+## 🧩 Prompt – Estrutura estilo projeto GitHub
 Transforme a API em um projeto completo com:
 - separação em controllers, services, routes
 - organização em pastas
@@ -45,7 +45,7 @@ Transforme a API em um projeto completo com:
 
 ---
 
-## 📑 5. Prompt – Swagger (OpenAPI)
+## 📑 Prompt – Swagger (OpenAPI)
 Adicione documentação Swagger completa com:
 - endpoints de orders, auth e refunds
 - schemas reutilizáveis (components.schemas)
@@ -53,17 +53,17 @@ Adicione documentação Swagger completa com:
 
 ---
 
-## 🧾 6. Prompt – Schema reutilizável
+## 🧾 Prompt – Schema reutilizável
 Me mostre um Swagger completo com schema de Order reutilizável usando components.schemas
 
 ---
 
-## 🧪 7. Prompt – Contract Testing
+## 🧪 Prompt – Contract Testing
 Validar automaticamente se a API segue o Swagger utilizando
 
 ---
 
-## ⚠️ 8. Prompt – Correção de erros Swagger
+## ⚠️ Prompt – Correção de erros Swagger
 args.responses must be an Object
 TypeError: Cannot read properties of undefined (reading 'application/json')
 can't resolve reference #/components/schemas/Order
@@ -76,7 +76,7 @@ can't resolve reference #/components/schemas/Order
 
 --- 
 
-## 🔍 9. Prompt – Debug Swagger
+## 🔍 Prompt – Debug Swagger
 TypeError: Cannot convert undefined or null to object
 
 👉 Resultado:
@@ -87,7 +87,7 @@ TypeError: Cannot convert undefined or null to object
 
 ---
 
-## ⚙️ 10. Prompt – Cypress (API Testing)
+## ⚙️ Prompt – Cypress (API Testing)
 Monte uma automação de testes utilizando Cypress para essa API
 
 👉 Resultado:
@@ -99,12 +99,12 @@ Monte uma automação de testes utilizando Cypress para essa API
 
 ---
 
-## 🔄 11. Prompt – Evolução do fluxo
+## 🔄 Prompt – Evolução do fluxo
 Adicione endpoints GET para listar pedidos e buscar por ID
 
 ---
 
-## 🧪 12. Prompt – Erros de negócio
+## 🧪 Prompt – Erros de negócio
 Pedido não pode ir para checkout
 Pedido inválido
 
@@ -115,7 +115,7 @@ Ajuste de fluxo de estados
 
 ---
 
-## 🧩 13. Prompt – Integração com Robot Framework (MCP)
+## 🧩 Prompt – Integração com Robot Framework (MCP)
 mcp + robotframework + testes automatizados
 
 👉 Resultado:
