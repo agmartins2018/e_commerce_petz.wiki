@@ -100,7 +100,7 @@ Aqui está o diferencial do seu projeto.
 ---
 
 ⚡ Testes de Performance com k6
-## 🎯 Objetivo
+🎯 Objetivo
 
 Validar:
 
@@ -110,7 +110,7 @@ Validar:
 
 ---
 
-## 📁 Estrutura
+📁 Estrutura
 
 performance/
 
@@ -120,7 +120,7 @@ performance/
 
 ---
 
-## 📦 Instalação do k6
+📦 Instalação do k6
 
 Windows (via Chocolatey):
 
@@ -202,7 +202,7 @@ export default function () {
 
 ----
 
-## 🚀 Executar teste
+🚀 Executar teste
 
 k6 run performance/orders.test.js
 
