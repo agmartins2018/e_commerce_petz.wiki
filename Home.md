@@ -1,208 +1,226 @@
-# 🚀 QA Automation API – E-commerce Pets
+🎯 Objetivo
+
+Construir uma API de e-commerce com fluxo completo de pedidos (criação, checkout, pagamento, cancelamento e reembolso), integrada a uma estratégia moderna de QA que inclui:
+
+* Testes automatizados de API
+* Contract Testing baseado em OpenAPI (Swagger)
+* Testes E2E com Cypress
+* Testes de performance com k6
+
+O objetivo é simular um ambiente real de mercado com foco em qualidade, confiabilidade e escalabilidade.
 
 ---
 
-## 🎯 Objetivo
+🌎 Contexto e Motivação
 
-Desenvolver uma solução completa de **API para gerenciamento de pedidos de e-commerce**, integrada com um fluxo de automação de testes robusto, contemplando:
+Sistemas de e-commerce exigem:
 
-* Autenticação via JWT
-* Criação e gestão de pedidos
-* Fluxo de checkout, pagamento, cancelamento e reembolso
-* Documentação via Swagger (OpenAPI)
-* Testes automatizados (E2E + Contract Testing)
-* Testes automatizados (Performance Testing)
+* Consistência de dados (status de pedidos)
+* Segurança (JWT)
+* Confiabilidade de integrações
+* Performance sob carga
 
-O objetivo principal é demonstrar uma abordagem moderna de **Quality Engineering**, unindo desenvolvimento + testes + documentação como um único produto.
+Problemas comuns no mercado:
 
----
+* APIs fora do contrato (Swagger desatualizado)
+* Falta de testes automatizados
+* Baixa cobertura de cenários críticos
+* Falta de testes de carga
 
-## 📌 Contexto e Motivação
-
-No cenário atual de desenvolvimento de software, APIs são o núcleo de sistemas distribuídos. No entanto, muitos projetos sofrem com:
-
-* Falta de validação de contrato (Swagger desatualizado)
-* Testes frágeis ou inexistentes
-* Falta de padronização de estados de negócio
-* Baixa confiabilidade em deploys
-
-Este projeto nasce para resolver esses problemas, criando uma base sólida que integra:
-
-* **Documentação viva (Swagger)**
-* **Validação automática de contrato**
-* **Testes E2E com fluxo real de negócio**
-* **Boas práticas de arquitetura**
+👉 Este projeto resolve esses problemas com uma abordagem moderna de QA.
 
 ---
 
-## 💡 Ideia do Projeto Inovador
+💡 Ideia do Projeto Inovador
 
-A proposta é construir um **mini ecossistema de QA inteligente**, inspirado em conceitos modernos como:
+Criar um mini framework de QA para APIs, inspirado no conceito de:
 
-* “MCP (Model Context Protocol) aplicado a QA”
-* Testes orientados por contrato
-* Automação baseada em comportamento da API
+👉 “MCP (Model Context Protocol) aplicado a QA”
 
-A API simula um fluxo real de e-commerce:
+Com foco em:
 
-1. Usuário faz login
-2. Cria pedido
-3. Realiza checkout
-4. Efetua pagamento
-5. Cancela pedido
-6. Solicita reembolso
-
-Tudo isso validado automaticamente por:
-
-* Cypress (E2E)
+* Padronização de testes
+* Reutilização de fluxos
+* Validação automática de contrato
+* Integração com ferramentas modernas
 
 ---
 
-## ⚙️ Aspecto Técnico
+⚙️ Aspecto Técnico
 
-### 🧩 Arquitetura
-
-* **Node.js + Express**
-* Estrutura em camadas:
-
-  * Routes
-  * Controllers
-  * Services
-  * Database (in-memory)
-
----
-
-### 🔐 Autenticação
-
-* JWT (JSON Web Token)
-* Middleware de proteção de rotas
-* Endpoint `/auth/login`
-
----
-
-### 📦 Domínio de Pedidos
-
-Estados possíveis do pedido:
-
-```text
-CREATED → CHECKOUT → PAID → CANCELLED → REFUNDED
-```
-
-Regras de negócio:
-
-* Só pode pagar após checkout
-* Só pode cancelar após pagamento
-* Só pode reembolsar após cancelamento
-
----
-
-### 📄 Documentação
-
+🧩 Stack utilizada
+* Node.js + Express
+* JWT Authentication
 * Swagger (OpenAPI 3.0)
-* Schemas reutilizáveis (`components.schemas`)
-* Segurança com `bearerAuth`
+* Jest (Contract Testing)
+* Cypress (E2E API Testing)
+* k6 (Performance Testing)
 
 ---
 
-### 🧪 Testes Automatizados
-
-#### ✔ Cypress (E2E)
-
-* Fluxo completo do pedido
-* Testes reais contra API
-* Validação de status e comportamento
-
-### 🔄 Fluxo validado
-
-```text
-POST /auth/login
-POST /orders
-POST /orders/checkout/:id
-POST /orders/payments/:id
-POST /orders/:id/cancel
-POST /refunds/:id
-```
+🔄 Fluxo da API
+CREATE → CHECKOUT → PAID → CANCELLED → REFUNDED
 
 ---
 
-## 🚀 Inovação
+📄 Documentação da API
 
-O diferencial do projeto está na combinação de:
+Disponível via Swagger:
 
-### 🔥 1. Contract Testing integrado ao Swagger
-
-* Evita divergência entre documentação e código
-* Detecta erros automaticamente
+http://localhost:3000/docs
 
 ---
 
-### 🔥 2. Abordagem QA First
-
-* Testes não são “depois”
-* São parte do design da API
+🧪 Estratégia de Testes
 
 ---
 
-### 🔥 3. Simulação real de negócio
+🔹 1. Testes de Contrato (Jest + OpenAPI)
 
-* Fluxo completo de e-commerce
-* Estados e validações consistentes
+Valida se a API está aderente ao Swagger.
 
----
+✔ Garante:
 
-### 🔥 4. Estrutura pronta para CI/CD
+Status codes corretos
+Estrutura de resposta
+Tipos de dados
 
-* Fácil integração com pipelines
-* Possibilidade de validação automática em deploy
+Exemplo:
 
----
-
-## 💰 Valor de Mercado
-
-Este tipo de solução tem alto valor no mercado por:
-
-### 📈 1. Redução de bugs em produção
-
-* Contratos garantidos
-* Testes automatizados robustos
+expect(res).toSatisfyApiSpec()
 
 ---
 
-### 📈 2. Aumento da confiança em deploys
+🔹 2. Testes E2E de API (Cypress)
 
-* APIs validadas automaticamente
-* Menor risco de regressão
+Validação completa do fluxo:
 
----
+* Login
+* Criar pedido
+* Checkout
+* Pagamento
+* Cancelamento
 
-### 📈 3. Escalabilidade
+✔ Foco:
 
-* Estrutura pronta para crescer
-* Fácil adição de novos endpoints
-
----
-
-### 📈 4. Alinhamento com mercado internacional
-
-Este projeto demonstra habilidades valorizadas globalmente:
-
-* QA Automation Engineer
-* SDET (Software Development Engineer in Test)
-* Backend + Testing Integration
+* Fluxo de negócio
+* Regras de estado
+* Autenticação JWT
 
 ---
 
-## 🧠 Conclusão
+🔹 3. Testes de Performance (k6) 🚀
 
-Este projeto vai além de uma simples API.
-
-Ele representa uma abordagem moderna de engenharia de software onde:
-
-* Código
-* Testes
-* Documentação
-
-são tratados como um único ecossistema confiável, escalável e pronto para produção.
+Aqui está o diferencial do seu projeto.
 
 ---
 
+⚡ Testes de Performance com k6
+🎯 Objetivo
+
+Validar:
+
+* Tempo de resposta da API
+* Comportamento sob carga
+* Estabilidade dos endpoints críticos
+
+---
+
+📁 Estrutura
+
+performance/
+ ├── orders.test.js
+ ├── checkout.test.js
+
+---
+
+📦 Instalação do k6
+
+Windows (via Chocolatey):
+
+choco install k6
+
+Ou:
+👉 https://k6.io/docs/getting-started/installation/
+
+---
+
+🧪 Exemplo de Teste k6 (orders)
+📁 performance/orders.test.js
+import http from 'k6/http'
+import { check, sleep } from 'k6'
+
+export const options = {
+  vus: 10, // usuários virtuais
+  duration: '10s'
+}
+
+export default function () {
+
+  // LOGIN
+  const loginRes = http.post('http://localhost:3000/auth/login', JSON.stringify({
+    username: 'admin',
+    password: '123'
+  }), {
+    headers: { 'Content-Type': 'application/json' }
+  })
+
+  const token = JSON.parse(loginRes.body).token
+
+  // CRIAR PEDIDO
+  const res = http.post('http://localhost:3000/orders',
+    JSON.stringify({
+      amount: 100,
+      description: 'Teste performance'
+    }),
+    {
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      }
+    }
+  )
+
+  check(res, {
+    'status 200': (r) => r.status === 200,
+    'tempo < 500ms': (r) => r.timings.duration < 500
+  })
+
+  sleep(1)
+}
+
+----
+
+🚀 Executar teste
+
+k6 run performance/orders.test.js
+
+----
+
+📊 Métricas analisadas
+
+* Response Time
+* Throughput (req/s)
+* Taxa de erro
+* Latência
+
+----
+
+🔥 Cenários avançados
+
+Você pode evoluir para:
+
+* Ramp-up de usuários
+* Stress test (limite da API)
+* Spike test (picos de carga)
+* Teste de endurance
+
+Exemplo:
+
+export const options = {
+  stages: [
+    { duration: '10s', target: 10 },
+    { duration: '20s', target: 50 },
+    { duration: '10s', target: 0 }
+  ]
+}
