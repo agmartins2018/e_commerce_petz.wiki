@@ -97,17 +97,7 @@ Validação completa do fluxo:
 
 cypress/e2e/E_commerce/
 
-cypress/
- ├── e2e/
- │    ├── auth.cy.js
- │    ├── orders.cy.js
- │    ├── refunds.cy.js
- │
- ├── support/
- │    ├── commands.js
- │    ├── e2e.js
- │
-cypress.config.js
+<img width="927" height="258" alt="image" src="https://github.com/user-attachments/assets/784e29cb-1fd9-4aaf-beb5-1e5834da33e6" />
 
 ---
 
