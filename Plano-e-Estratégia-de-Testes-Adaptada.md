@@ -1,1 +1,25 @@
-fdffd
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>🧪 Plano e Estratégia de Testes – API E-commerce</h1><h2>📌 1. Objetivo</h2><p>Garantir a qualidade da API de e-commerce responsável pelo fluxo de:</p><ul><li><p>Autenticação (JWT)</p></li><li><p>Criação de pedidos</p></li><li><p>Checkout</p></li><li><p>Pagamento</p></li><li><p>Cancelamento</p></li><li><p>Reembolso</p></li></ul><p>O objetivo é validar:</p><ul><li><p>Regras de negócio</p></li><li><p>Contrato da API (Swagger/OpenAPI)</p></li><li><p>Segurança (JWT)</p></li><li><p>Integridade dos dados</p></li><li><p>Fluxo de estados do pedido</p></li></ul><hr><h2>🧱 2. Escopo de Testes</h2><h3>✅ Incluído</h3><ul><li><p>Testes de API (REST)</p></li><li><p>Testes de contrato (OpenAPI / Swagger)</p></li><li><p>Testes funcionais</p></li><li><p>Testes de autenticação</p></li><li><p>Testes de fluxo de negócio (Order lifecycle)</p></li></ul><h3>❌ Não incluído (neste momento)</h3><ul><li><p>Testes de performance</p></li><li><p>Testes de carga</p></li><li><p>Testes de UI</p></li><li><p>Testes de segurança avançada (OWASP)</p></li></ul><hr><h2>🧩 3. Arquitetura da Solução</h2><p>A API é composta por:</p><ul><li><p><strong>Auth</strong></p><ul><li><p>POST /auth/login</p></li></ul></li><li><p><strong>Orders</strong></p><ul><li><p>POST /orders</p></li><li><p>GET /orders</p></li><li><p>GET /orders/{id}</p></li><li><p>POST /orders/checkout/{id}</p></li><li><p>POST /orders/payments/{id}</p></li><li><p>POST /orders/{id}/cancel</p></li></ul></li><li><p><strong>Refunds</strong></p><ul><li><p>POST /refunds/{id}</p></li></ul></li></ul><hr><h2>🔄 4. Fluxo de Negócio (Order Lifecycle)</h2><pre><code class="language-text">CREATED → CHECKOUT → PAID → CANCELLED → REFUNDED
+</code></pre><h3>Regras:</h3><ul><li><p>Só pode fazer checkout se estiver em CREATED</p></li><li><p>Só pode pagar se estiver em CHECKOUT</p></li><li><p>Só pode cancelar se estiver em PAID</p></li><li><p>Só pode reembolsar se estiver em CANCELLED</p></li></ul><hr><h2>🎯 5. Estratégia de Testes</h2><h3>🔹 5.1 Testes Funcionais</h3><p>Validam comportamento da API:</p><ul><li><p>Criar pedido</p></li><li><p>Listar pedidos</p></li><li><p>Buscar por ID</p></li><li><p>Executar fluxo completo</p></li></ul><h3>🔹 5.2 Testes Negativos</h3><ul><li><p>Pedido inexistente</p></li><li><p>Transição inválida de status</p></li><li><p>Token inválido ou ausente</p></li><li><p>Payload inválido</p></li></ul><hr><h3>🔹 5.3 Testes de Contrato (Contract Testing)</h3><p>Validação contra Swagger:</p><ul><li><p>Status code</p></li><li><p>Estrutura do response</p></li><li><p>Tipos de dados</p></li><li><p>Schemas definidos em <code inline="">components.schemas</code></p></li></ul><ul><li></li></ul><hr><h3>🔹 5.4 Testes de Autenticação</h3><ul><li><p>Login válido</p></li><li><p>Login inválido</p></li><li><p>Acesso sem token → 401</p></li><li><p>Token inválido → 401</p></li></ul><hr><h2>🧪 6. Tipos de Testes Implementados</h2>
+
+Tipo       | Ferramenta      | Objetivo
+--         | --              | --
+API        | Cypress         | Fluxo E2E
+Contract   | Swagger/Postman | Validar Swagger
+Integração | Cypress         | Validar endpoints
+
+<hr><h2>📂 7. Organização dos Testes</h2><pre><code class="language-text">tests/
+ ├── contract/
+ │    └── orders.contract.test.js
+ ├── integration/
+ │    └── orders.test.js
+
+cypress/
+ └── e2e/
+      └── orders.cy.js
+</code></pre><hr><h2>🔐 8. Estratégia de Dados</h2><ul><li><p>Banco em memória (array)</p></li><li><p>Reset implícito por execução</p></li><li><p>IDs incrementais</p></li></ul><hr><h2>⚠️ 9. Riscos Identificados</h2><ul><li><p>Falta de persistência real (dados voláteis)</p></li><li><p>Falta de validação de schema no backend</p></li><li><p>Dependência de ordem de execução nos testes</p></li><li><p>Swagger pode divergir da implementação</p></li></ul><hr><h2>🚀 10. Critérios de Aceite</h2><p>Um build é considerado válido quando:</p><ul><li><p>✅ Todos os testes passam</p></li><li><p>✅ Contrato Swagger é respeitado</p></li><li><p>✅ Fluxo de pedidos funciona corretamente</p></li><li><p>✅ Nenhum erro 500 ocorre</p></li></ul><hr><h2>🔄 11. Integração Contínua (CI/CD)</h2><p>Recomendado:</p><ul><li><p>Rodar testes automaticamente a cada commit</p></li><li><p>Validar contrato via Jest</p></li><li><p>Executar Cypress em pipeline</p></li></ul><p>Exemplo:</p><pre><code class="language-bash">npm test
+npx cypress run
+</code></pre><hr><h2>🧠 12. Evoluções Futuras</h2><ul><li><p>Testes de performance (k6, JMeter)</p></li><li><p>Validação automática de schema no backend</p></li><li><p>Mock de serviços externos</p></li><li><p>Banco de dados real (PostgreSQL, MongoDB)</p></li><li><p>Testes paralelos</p></li></ul><hr><h2>🏁 13. Conclusão</h2><p>A estratégia aplicada garante:</p><ul><li><p>Alta confiabilidade da API</p></li><li><p>Detecção precoce de bugs</p></li><li><p>Validação contínua do contrato</p></li><li><p>Base sólida para evolução do sistema</p></li></ul><hr></body></html><!--EndFragment-->
+</body>
+</html>
