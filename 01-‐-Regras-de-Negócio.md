@@ -41,7 +41,7 @@ CREATED → CHECKOUT → PAID → CANCELLED → REFUNDED
 
 **Endpoint:** `POST /orders`
 
-### Regras:
+Regras:
 
 * O pedido é criado com status inicial `CREATED`
 * `amount` e `description` são obrigatórios (validação implícita)
@@ -53,7 +53,7 @@ CREATED → CHECKOUT → PAID → CANCELLED → REFUNDED
 
 **Endpoint:** `POST /orders/checkout/{id}`
 
-### Regras:
+Regras:
 
 * O pedido deve existir
 * O status deve ser `CREATED`
@@ -73,7 +73,7 @@ CREATED → CHECKOUT → PAID → CANCELLED → REFUNDED
 
 **Endpoint:** `POST /orders/payments/{id}`
 
-### Regras:
+Regras:
 
 * O pedido deve existir
 * O status deve ser `CHECKOUT`
@@ -93,7 +93,7 @@ CREATED → CHECKOUT → PAID → CANCELLED → REFUNDED
 
 **Endpoint:** `POST /orders/{id}/cancel`
 
-### Regras:
+Regras:
 
 * O pedido deve existir
 * O status deve ser `PAID`
@@ -113,7 +113,7 @@ CREATED → CHECKOUT → PAID → CANCELLED → REFUNDED
 
 **Endpoint:** `POST /refunds/{id}`
 
-### Regras:
+Regras:
 
 * O pedido deve existir
 * O status deve ser `CANCELLED`
@@ -135,7 +135,7 @@ CREATED → CHECKOUT → PAID → CANCELLED → REFUNDED
 
 * JWT (Bearer Token)
 
-## Regras:
+Regras:
 
 * Todos os endpoints (exceto login) exigem autenticação
 * Token deve ser enviado no header:
@@ -152,7 +152,7 @@ Authorization: Bearer {token}
 
 **GET /orders**
 
-### Regras:
+Regras:
 
 * Retorna todos os pedidos cadastrados
 
@@ -162,7 +162,7 @@ Authorization: Bearer {token}
 
 **GET /orders/{id}**
 
-### Regras:
+Regras:
 
 * Retorna pedido específico
 * Caso não exista → 404
@@ -180,7 +180,7 @@ Authorization: Bearer {token}
 
 * Todas as operações validam a existência do pedido
 
-## Erros
+Erros
 
 * Regras violadas retornam HTTP 400
 * Pedido inexistente pode retornar 400 ou 404 dependendo do endpoint
