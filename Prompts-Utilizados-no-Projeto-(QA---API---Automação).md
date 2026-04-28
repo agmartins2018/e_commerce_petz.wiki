@@ -76,7 +76,7 @@ can't resolve reference #/components/schemas/Order
 
 --- 
 
-🔍 9. Prompt – Debug Swagger
+## 🔍 9. Prompt – Debug Swagger
 TypeError: Cannot convert undefined or null to object
 
 👉 Resultado:
@@ -99,7 +99,7 @@ Monte uma automação de testes utilizando Cypress para essa API
 
 ---
 
-🔄 11. Prompt – Evolução do fluxo
+## 🔄 11. Prompt – Evolução do fluxo
 Adicione endpoints GET para listar pedidos e buscar por ID
 
 ---
