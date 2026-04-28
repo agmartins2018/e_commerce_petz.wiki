@@ -93,6 +93,14 @@ Validação completa do fluxo:
 
 ---
 
+📁 Estrutura
+
+cypress/e2e/E_commerce/
+
+ ├── order.contract.test.cy.js
+
+---
+
 ## 🔹 2. Testes de Performance (k6) 🚀
 
 Aqui está o diferencial do seu projeto.
@@ -114,9 +122,9 @@ Validar:
 
 performance/
 
- ├── orders.test.js
+ ├── login.test.js
 
- ├── checkout.test.js
+ ├── orders.test.js
 
 ---
 
