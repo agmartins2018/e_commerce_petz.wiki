@@ -202,13 +202,21 @@ Exemplo correto:
 
 /**
  * @swagger
+ 
  * /orders:
+ 
  *   post:
- *     summary: Criar pedido
- *     tags: [Orders]
+ 
+ *    summary: Criar pedido
+ 
+ *    tags: [Orders]
+ 
  *   get:
- *     summary: Listar pedidos
- *     tags: [Orders]
+ 
+ *    summary: Listar pedidos
+ 
+ *    tags: [Orders]
+ 
  */
 
 -----------------------------------------------------------------------------------------------------------------
@@ -277,6 +285,7 @@ beforeEach(() => {
   const db = require("../src/db/database")
   db.resetOrders()
 })
+
 -----------------------------------------------------------------------------------------------------------------
 🧨 13. Endpoint de refund não valida estado no Swagger
 
@@ -324,30 +333,55 @@ contract test não cobre erro
 documentação incompleta
 
 ✅ Futura Correção completa:
+
 responses:
+
   200:
+
     description: Sucesso
+
   400:
+
     description: Erro de validação
+
     content:
+
       application/json:
+
         schema:
+
           type: object
+
           properties:
+
             error:
+
               type: string
+
               example: INVALID_STATE
+
   404:
+
     description: Pedido não encontrado
+
     content:
+
       application/json:
+
         schema:
+
           type: object
+
           properties:
+
             error:
+
               type: string
+
               example: ORDER_NOT_FOUND
+
 -----------------------------------------------------------------------------------------------------------------
+
 🧨 15. Auth middleware não documentado corretamente
 
 Você usa:
