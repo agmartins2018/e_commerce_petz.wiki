@@ -11,7 +11,7 @@ O objetivo é simular um ambiente real de mercado com foco em qualidade, confiab
 
 ---
 
-**🌎 Contexto e Motivação**
+## 🌎 Contexto e Motivação
 
 Sistemas de e-commerce exigem:
 
@@ -46,9 +46,10 @@ Com foco em:
 
 ---
 
-**⚙️ Aspecto Técnico**
+## ⚙️ Aspecto Técnico
 
-🧩 Stack utilizada
+## 🧩 Stack utilizada
+
 * Node.js + Express
 * JWT Authentication
 * Swagger (OpenAPI 3.0)
@@ -57,12 +58,12 @@ Com foco em:
 
 ---
 
-**🔄 Fluxo da API**
+## 🔄 Fluxo da API
 CREATE → CHECKOUT → PAID → CANCELLED → REFUNDED
 
 ---
 
-**📄 Documentação da API**
+## 📄 Documentação da API
 
 Disponível via Swagger:
 
@@ -70,11 +71,11 @@ http://localhost:3000/docs
 
 ---
 
-**🧪 Estratégia de Testes**
+## 🧪 Estratégia de Testes
 
 ---
 
-**🔹 1. Testes E2E de API (Cypress)**
+## 🔹 1. Testes E2E de API (Cypress)
 
 Validação completa do fluxo:
 
@@ -92,14 +93,14 @@ Validação completa do fluxo:
 
 ---
 
-**🔹 2. Testes de Performance (k6) 🚀**
+## 🔹 2. Testes de Performance (k6) 🚀
 
 Aqui está o diferencial do seu projeto.
 
 ---
 
-**⚡ Testes de Performance com k6**
-**🎯 Objetivo**
+## ⚡ Testes de Performance com k6
+## 🎯 Objetivo
 
 Validar:
 
@@ -109,7 +110,7 @@ Validar:
 
 ---
 
-**📁 Estrutura**
+## 📁 Estrutura
 
 performance/
 
@@ -119,7 +120,7 @@ performance/
 
 ---
 
-**📦 Instalação do k6**
+## 📦 Instalação do k6
 
 Windows (via Chocolatey):
 
@@ -201,13 +202,13 @@ export default function () {
 
 ----
 
-**🚀 Executar teste**
+## 🚀 Executar teste
 
 k6 run performance/orders.test.js
 
 ----
 
-**📊 Métricas analisadas**
+## 📊 Métricas analisadas
 
 * Response Time
 * Throughput (req/s)
@@ -216,7 +217,7 @@ k6 run performance/orders.test.js
 
 ----
 
-**🔥 Cenários avançados**
+## 🔥 Cenários avançados
 
 Você pode evoluir para:
 
@@ -243,7 +244,7 @@ export const options = {
 
 ---
 
-**💡 Inovação e Valor de Mercado**
+## 💡 Inovação e Valor de Mercado
 
 Este projeto entrega algo que o mercado busca fortemente:
 
@@ -257,7 +258,7 @@ Este projeto entrega algo que o mercado busca fortemente:
 
 ---
 
-**📈 Valor profissional**
+## 📈 Valor profissional
 
 Esse projeto demonstra:
 
@@ -268,7 +269,7 @@ Esse projeto demonstra:
 
 ---
 
-**🚀 Possíveis evoluções**
+## 🚀 Possíveis evoluções
 
 * Integração com CI/CD (GitHub Actions)
 * Testes em pipeline automatizado
@@ -278,7 +279,7 @@ Esse projeto demonstra:
 
 ---
 
-**🧠 Conclusão**
+## 🧠 Conclusão
 
 Este projeto não é apenas uma API.
 
