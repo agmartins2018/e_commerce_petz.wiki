@@ -11,6 +11,7 @@ Desenvolver uma solução completa de **API para gerenciamento de pedidos de e-c
 * Fluxo de checkout, pagamento, cancelamento e reembolso
 * Documentação via Swagger (OpenAPI)
 * Testes automatizados (E2E + Contract Testing)
+* Testes automatizados (Performance Testing)
 
 O objetivo principal é demonstrar uma abordagem moderna de **Quality Engineering**, unindo desenvolvimento + testes + documentação como um único produto.
 
