@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>📘 Documentação da API – Swagger</h1><h2>📌 Visão Geral</h2><p>Esta API simula um fluxo completo de e-commerce, incluindo:</p><ul><li><p>Autenticação com JWT</p></li><li><p>Criação de pedidos</p></li><li><p>Checkout</p></li><li><p>Pagamento</p></li><li><p>Cancelamento</p></li><li><p>Reembolso</p></li></ul><p>A documentação interativa está disponível via Swagger.</p><hr><h2>🚀 Como acessar a documentação</h2><p>Após subir a aplicação:</p><pre><code>http://localhost:3000/docs
+<!--StartFragment--><html><head></head><body><h2>📌 Visão Geral</h2><p>Esta API simula um fluxo completo de e-commerce, incluindo:</p><ul><li><p>Autenticação com JWT</p></li><li><p>Criação de pedidos</p></li><li><p>Checkout</p></li><li><p>Pagamento</p></li><li><p>Cancelamento</p></li><li><p>Reembolso</p></li></ul><p>A documentação interativa está disponível via Swagger.</p><hr><h2>🚀 Como acessar a documentação</h2><p>Após subir a aplicação:</p><pre><code>http://localhost:3000/docs
 </code></pre><p>Interface gerada com <strong>Swagger UI</strong>, permitindo:</p><ul><li><p>Testar endpoints</p></li><li><p>Visualizar contratos</p></li><li><p>Validar request/response</p></li></ul><hr><h2>🔐 Autenticação</h2><p>A API utiliza <strong>JWT (Bearer Token)</strong>.</p><h3>🔑 Obter Token</h3><p><strong>Endpoint:</strong></p><pre><code>POST /auth/login
 </code></pre><p><strong>Request:</strong></p><pre><code class="language-json">{
   "username": "admin",
