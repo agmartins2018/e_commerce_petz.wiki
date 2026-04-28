@@ -1,4 +1,4 @@
-**🎯 Objetivo**
+## 🎯 Objetivo
 
 Construir uma API de e-commerce com fluxo completo de pedidos (criação, checkout, pagamento, cancelamento e reembolso), integrada a uma estratégia moderna de QA que inclui:
 
