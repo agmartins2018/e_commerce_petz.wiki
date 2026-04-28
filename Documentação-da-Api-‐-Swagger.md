@@ -46,6 +46,6 @@ Reembolso | Pedido deve estar CANCELLED
  ├── db/
  ├── config/
  │    └── swagger.js
-</code></pre><hr><h2>📌 Observações Técnicas</h2><ul><li><p>Banco em memória (array)</p></li><li><p>JWT simples para autenticação</p></li><li><p>Swagger gerado com <code inline="">swagger-jsdoc</code></p></li><li><p>UI com <code inline="">swagger-ui-express</code></p></li></ul><hr><h2>🚀 Próximos Passos (Evolução)</h2><ul><li><p>Persistência com banco real</p></li><li><p>Testes de contrato automatizados</p></li><li><p>Pipeline CI/CD</p></li><li><p>Versionamento da API</p></li><li><p>Validação de schema (OpenAPI)</p></li></ul><hr><h2>👨‍💻 Autor</h2><p>Projeto desenvolvido para fins de estudo e prática em:</p><ul><li><p>QA Automation</p></li><li><p>Testes de API</p></li><li><p>Contract Testing</p></li><li><p>Arquitetura de testes</p></li></ul><hr></body></html><!--EndFragment-->
+</code></pre><hr><h2>📌 Observações Técnicas</h2><ul><li><p>Banco em memória (array)</p></li><li><p>JWT simples para autenticação</p></li><li><p>Swagger gerado com <code inline="">swagger-jsdoc</code></p></li><li><p>UI com <code inline="">swagger-ui-express</code></p></li></ul><hr><h2></body></html><!--EndFragment-->
 </body>
 </html>
