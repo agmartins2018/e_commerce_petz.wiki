@@ -99,7 +99,7 @@ Aqui está o diferencial do seu projeto.
 
 ---
 
-## ⚡ Testes de Performance com k6
+⚡ Testes de Performance com k6
 ## 🎯 Objetivo
 
 Validar:
