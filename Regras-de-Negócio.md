@@ -1,5 +1,3 @@
-# 📘 Regras de Negócio — E-commerce API (Pedidos & Pagamentos)
-
 ## 🎯 Objetivo
 
 Este documento descreve as regras de negócio da API de pedidos, incluindo o fluxo completo de criação, pagamento, cancelamento e reembolso.
