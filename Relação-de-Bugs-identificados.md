@@ -112,8 +112,10 @@ description vazia
 ✅ Correção:
 
 if (!req.body.amount || req.body.amount <= 0) {
+
   return res.status(400).json({ error: "Amount inválido" })
 }
+
 -----------------------------------------------------------------------------------------------------------------
 🧨 7. Inconsistência de mensagens de erro
 
@@ -151,6 +153,7 @@ mas Swagger não documenta 401
 
 401:
   description: Não autorizado
+
 -----------------------------------------------------------------------------------------------------------------
 🧨 9. GET /orders/{id} não trata erro no service
 
@@ -167,6 +170,7 @@ if (!order) {
 retorna string
 
 não segue padrão JSON
+
 -----------------------------------------------------------------------------------------------------------------
 🧨 10. Endpoint /orders duplicado no Swagger
 
@@ -180,6 +184,7 @@ Você tem dois blocos:
 swagger-jsdoc pode sobrescrever
 
 comportamento imprevisível
+
 -----------------------------------------------------------------------------------------------------------------
 🧨 11. Fluxo de negócio não protegido contra concorrência
 
@@ -192,6 +197,7 @@ order.status = "CHECKOUT"
 não há lock
 
 pode haver race condition
+
 -----------------------------------------------------------------------------------------------------------------
 🧨 12. Banco em memória (limitação de teste)
 
@@ -202,6 +208,7 @@ let orders = []
 não reseta entre testes
 
 dependência entre cenários
+
 -----------------------------------------------------------------------------------------------------------------
 🧨 13. Endpoint de refund não valida estado no Swagger
 
@@ -239,6 +246,7 @@ Mas não documenta respostas:
 401
 
 403
+
 -----------------------------------------------------------------------------------------------------------------
 🧠 RESUMO DOS PRINCIPAIS PROBLEMAS</h1>
 
@@ -259,6 +267,7 @@ Teste | banco não isolado
 
 Documentação | endpoints incompletos
 
+-----------------------------------------------------------------------------------------------------------------
 
 🚀 NÍVEL PROFISSIONAL (O QUE VOCÊ JÁ TEM)</h1>
 
