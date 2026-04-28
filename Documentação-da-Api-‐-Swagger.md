@@ -39,7 +39,7 @@ Reembolso | Pedido deve estar CANCELLED
 <hr><h2>❌ Tratamento de Erros</h2><p>Exemplo:</p><pre><code class="language-json">{
   "message": "Pedido não pode ir para checkout"
 }
-</code></pre><p>Status HTTP comuns:</p><ul><li><p><code inline="">200</code> OK</p></li><li><p><code inline="">400</code> Regra de negócio inválida</p></li><li><p><code inline="">401</code> Não autorizado</p></li><li><p><code inline="">404</code> Não encontrado</p></li></ul><hr><h2>🧪 Testabilidade (QA)</h2><p>A API foi projetada para suportar:</p><ul><li><p>Testes automatizados com Cypress</p></li><li><p>Contract Testing com Jest + OpenAPI</p></li><li><p>Validação baseada em Swagger</p></li></ul><hr><h2>📁 Estrutura da API</h2><pre><code>src/
+</code></pre><p>Status HTTP comuns:</p><ul><li><p><code inline="">200</code> OK</p></li><li><p><code inline="">400</code> Regra de negócio inválida</p></li><li><p><code inline="">401</code> Não autorizado</p></li><li><p><code inline="">404</code> Não encontrado</p></li></ul><hr><h2>🧪 Testabilidade (QA)</h2><p>A API foi projetada para suportar:</p><ul><li><p>Testes automatizados com Cypress</p></li><li>Validação baseada em Swagger</p></li></ul><hr><h2>📁 Estrutura da API</h2><pre><code>src/
  ├── controllers/
  ├── routes/
  ├── services/
