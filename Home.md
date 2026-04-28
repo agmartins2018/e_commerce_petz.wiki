@@ -97,7 +97,17 @@ Validação completa do fluxo:
 
 cypress/e2e/E_commerce/
 
- ├── order.contract.test.cy.js
+cypress/
+ ├── e2e/
+ │    ├── auth.cy.js
+ │    ├── orders.cy.js
+ │    ├── refunds.cy.js
+ │
+ ├── support/
+ │    ├── commands.js
+ │    ├── e2e.js
+ │
+cypress.config.js
 
 ---
 
