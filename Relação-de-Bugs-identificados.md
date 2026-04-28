@@ -80,13 +80,39 @@ res.status(201).json(order)
 
 -----------------------------------------------------------------------------------------------------------------
 
+🧨 5. Erros retornam texto puro (quebra contrato)
 
+res.status(400).send(e.message)
 
+❌ Problema:
 
+Swagger espera JSON
+
+Testes quebram (application/json)
+
+✅ Correção:
+
+res.status(400).json({ error: e.message })
 
 -----------------------------------------------------------------------------------------------------------------
+🧨 6. Falta de validação de input (BUG CRÍTICO)
 
+createOrder(req.body.amount, req.body.description)
 
+❌ Problema:
 
+aceita:
+
+amount undefined
+
+amount negativo
+
+description vazia
+
+✅ Correção:
+
+if (!req.body.amount || req.body.amount <= 0) {
+  return res.status(400).json({ error: "Amount inválido" })
+}
 
 -----------------------------------------------------------------------------------------------------------------
