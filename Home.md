@@ -1,4 +1,4 @@
-# 🚀 QA Automation API – E-commerce Petz
+# 🚀 QA Automation API – E-commerce Pets
 
 ---
 
