@@ -114,5 +114,160 @@ description vazia
 if (!req.body.amount || req.body.amount <= 0) {
   return res.status(400).json({ error: "Amount inválido" })
 }
+-----------------------------------------------------------------------------------------------------------------
+🧨 7. Inconsistência de mensagens de erro
+
+Você usa:
+
+"Pedido não encontrado"
+
+"Pedido inválido"
+
+❌ Problema:
+
+quebra testes
+
+inconsistência de contrato
+
+✅ Padronizar:
+
+{ error: "ORDER_NOT_FOUND" }
 
 -----------------------------------------------------------------------------------------------------------------
+🧨 8. GET /orders não documenta erro 401
+
+Swagger:
+
+responses:
+  200:
+
+❌ Problema:
+
+rota exige auth
+
+mas Swagger não documenta 401
+
+✅ Correção:
+
+401:
+  description: Não autorizado
+-----------------------------------------------------------------------------------------------------------------
+🧨 9. GET /orders/{id} não trata erro no service
+
+Controller:
+
+if (!order) {
+
+  return res.status(404).send("Pedido não encontrado")
+
+}
+
+❌ Problema:
+
+retorna string
+
+não segue padrão JSON
+-----------------------------------------------------------------------------------------------------------------
+🧨 10. Endpoint /orders duplicado no Swagger
+
+Você tem dois blocos:
+
+/orders:
+  post:
+
+❌ Problema:
+
+swagger-jsdoc pode sobrescrever
+
+comportamento imprevisível
+-----------------------------------------------------------------------------------------------------------------
+🧨 11. Fluxo de negócio não protegido contra concorrência
+
+Ex:
+
+order.status = "CHECKOUT"
+
+❌ Problema:
+
+não há lock
+
+pode haver race condition
+-----------------------------------------------------------------------------------------------------------------
+🧨 12. Banco em memória (limitação de teste)
+
+let orders = []
+
+❌ Problema:
+
+não reseta entre testes
+
+dependência entre cenários
+-----------------------------------------------------------------------------------------------------------------
+🧨 13. Endpoint de refund não valida estado no Swagger
+
+Você valida no código:
+
+if (order.status !== "CANCELLED")
+
+❌ Problema:
+
+Swagger não reflete isso
+
+-----------------------------------------------------------------------------------------------------------------
+🧨 14. Falta de exemplos de erro no Swagger
+
+Hoje só tem:
+
+200:
+
+❌ Problema:
+
+contract test não cobre erro
+
+documentação incompleta
+
+-----------------------------------------------------------------------------------------------------------------
+🧨 15. Auth middleware não documentado corretamente
+
+Você usa:
+
+security:
+  - bearerAuth: []
+
+Mas não documenta respostas:
+
+401
+
+403
+-----------------------------------------------------------------------------------------------------------------
+🧠 RESUMO DOS PRINCIPAIS PROBLEMAS</h1>
+
+Tipo | Problema
+-- | --
+
+Arquitetura | app.listen no app.js
+
+Swagger | falta de required
+
+Contrato | erro retornando string
+
+API | status HTTP incorreto
+
+QA | falta de validação
+
+Teste | banco não isolado
+
+Documentação | endpoints incompletos
+
+
+🚀 NÍVEL PROFISSIONAL (O QUE VOCÊ JÁ TEM)</h1>
+
+✔ Fluxo completo (CRUD + estado)
+
+✔ JWT
+
+✔ Swagger
+
+✔ separação controller/service
+
+✔ base perfeita para contract test
