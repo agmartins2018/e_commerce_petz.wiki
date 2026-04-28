@@ -52,7 +52,6 @@ Com foco em:
 * Node.js + Express
 * JWT Authentication
 * Swagger (OpenAPI 3.0)
-* Jest (Contract Testing)
 * Cypress (E2E API Testing)
 * k6 (Performance Testing)
 
@@ -75,23 +74,7 @@ http://localhost:3000/docs
 
 ---
 
-**🔹 1. Testes de Contrato (Jest + OpenAPI)**
-
-Valida se a API está aderente ao Swagger.
-
-✔ Garante:
-
-Status codes corretos
-Estrutura de resposta
-Tipos de dados
-
-Exemplo:
-
-expect(res).toSatisfyApiSpec()
-
----
-
-**🔹 2. Testes E2E de API (Cypress)**
+**🔹 1. Testes E2E de API (Cypress)**
 
 Validação completa do fluxo:
 
@@ -109,7 +92,7 @@ Validação completa do fluxo:
 
 ---
 
-**🔹 3. Testes de Performance (k6) 🚀**
+**🔹 2. Testes de Performance (k6) 🚀**
 
 Aqui está o diferencial do seu projeto.
 
