@@ -58,11 +58,11 @@ Regras:
 * O pedido deve existir
 * O status deve ser `CREATED`
 
-### Resultado:
+Resultado:
 
 * Status alterado para `CHECKOUT`
 
-### Erros:
+Erros:
 
 * `Pedido não encontrado`
 * `Pedido não pode ir para checkout`
@@ -78,11 +78,11 @@ Regras:
 * O pedido deve existir
 * O status deve ser `CHECKOUT`
 
-### Resultado:
+Resultado:
 
 * Status alterado para `PAID`
 
-### Erros:
+Erros:
 
 * `Pedido não encontrado`
 * `Pedido Não está em checkout`
@@ -98,11 +98,11 @@ Regras:
 * O pedido deve existir
 * O status deve ser `PAID`
 
-### Resultado:
+Resultado:
 
 * Status alterado para `CANCELLED`
 
-### Erros:
+Erros:
 
 * `Pedido não encontrado`
 * `Para Cancelar é preciso que o pedido esteja Pago`
@@ -118,11 +118,11 @@ Regras:
 * O pedido deve existir
 * O status deve ser `CANCELLED`
 
-### Resultado:
+Resultado:
 
 * Status alterado para `REFUNDED`
 
-### Erros:
+Erros:
 
 * `Pedido não encontrado`
 * `Pedido Precisa estar cancelado`
@@ -131,7 +131,7 @@ Regras:
 
 # 🔐 Autenticação
 
-## Tipo:
+Tipo:
 
 * JWT (Bearer Token)
 
