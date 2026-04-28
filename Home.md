@@ -54,7 +54,6 @@ A API simula um fluxo real de e-commerce:
 Tudo isso validado automaticamente por:
 
 * Cypress (E2E)
-* Jest + Contract Testing (Swagger)
 
 ---
 
@@ -111,14 +110,6 @@ Regras de negócio:
 * Fluxo completo do pedido
 * Testes reais contra API
 * Validação de status e comportamento
-
-#### ✔ Jest (Contract Testing)
-
-* Validação contra Swagger
-* Garantia de integridade do contrato
-* Prevenção de breaking changes
-
----
 
 ### 🔄 Fluxo validado
 
