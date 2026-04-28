@@ -1,8 +1,8 @@
-## 🧩 1. User Stories
+## 🧩 2.1. User Stories
 
 <img width="958" height="560" alt="image" src="https://github.com/user-attachments/assets/fb2d337e-05a6-4bbb-9130-3a52e5e8ace8" />
 
-## 🧩 2. Casos de Testes
+## 🧩 2.1. Casos de Testes
 
 <img width="934" height="319" alt="image" src="https://github.com/user-attachments/assets/b8926113-c504-4aa6-a240-809b917f32bf" />
 
