@@ -1,450 +1,300 @@
-🧨 1. app.listen dentro do app.js (ANTI-PATTERN GRAVE)
+🐞 BUG 1
+Incident ID: INC-001
 
-app.listen(3000, () => console.log("API rodando na porta 3000"))
+Resumo: API permite criar pedido sem validação de campos obrigatórios
+Tipo: Bug
 
-❌ Problema:
+Test Case ID: CT06
+Requisito: US02 - Criar Pedido
 
-Quebra testes com cypress
+Sistema: Plataforma Web
+Versão: 1.0.0
+Ambiente: QA
+Data: 29/04/2026
+Testador: Antonio Martins
 
-Dificulta mock/test isolado
+Descrição:
+A API permite criar pedidos sem amount ou description, violando regra básica de negócio.
 
-✅ Futura Correção:
+Passos:
 
-Criar server.js
+POST /orders
+Enviar body vazio {}
+Enviar com token válido
 
-const app = require("./app")
+Resultado Esperado:
+Retornar erro 400 informando campos obrigatórios
 
-app.listen(3000, () => console.log("API rodando"))
+Resultado Obtido:
+Pedido criado com valores undefined
 
------------------------------------------------------------------------------------------------------------------
-🧨 2. Swagger carregado depois do export (ordem errada)
+Severidade: Alta
+Prioridade: Alta
+Status: Open
 
-module.exports = app
+Evidências:
 
-app.listen(...)
-
-app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec))
-
-❌ Problema:
-
-Middleware Swagger pode não ser aplicado corretamente
-
-Ordem inconsistente
-
-✅ Futura Correção:
-
-app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec))
-
-module.exports = app
-
------------------------------------------------------------------------------------------------------------------
-
-🧨 3. Falta de required no schema (BUG DE CONTRATO)
-
-Pedidos:
-
-  type: object
-  properties:
-
-❌ Problema:
-
-API pode retornar objeto incompleto
-
-Contract test não valida obrigatoriedade
-
-✅ Futura Correção:
-
-required:
-
-  - id
-
-  - amount
-
-  - description
-
-  - status
------------------------------------------------------------------------------------------------------------------
-
-🧨 4. Status HTTP incorreto (BUG FUNCIONAL)
-
-❌ Exemplo:
-
-res.json(order)
-
-👉 sempre retorna 200, mesmo em criação
-
-✅ Futura Correção:
-
-res.status(201).json(order)
+Response contém campos vazios
+Não há validação no controller
 
 -----------------------------------------------------------------------------------------------------------------
 
-🧨 5. Erros retornam texto puro (quebra contrato)
+🐞 BUG 2
+Incident ID: INC-002
 
-res.status(400).send(e.message)
+Resumo: API retorna 400 ao invés de 404 para pedido inexistente em checkout
+Tipo: Bug
 
-❌ Problema:
+Test Case ID: CT08
+Requisito: US03 - Checkout
 
-Swagger espera JSON
+Sistema: Plataforma Web
+Versão: 1.0.0
+Ambiente: QA
+Data: 29/04/2026
+Testador: Antonio Martins
 
-Testes quebram (application/json)
+Descrição:
+Ao realizar checkout de um ID inexistente, a API retorna 400 ao invés de 404.
 
-✅ Futura Correção:
+Passos:
 
-res.status(400).json({ error: e.message })
+POST /orders/checkout/999
+Enviar token válido
+
+Resultado Esperado:
+404 - Pedido não encontrado
+
+Resultado Obtido:
+400 - "Pedido não encontrado"
+
+Severidade: Média
+Prioridade: Média
+Status: Open
+
+Evidências:
+
+Controller captura erro e retorna 400 genérico
 
 -----------------------------------------------------------------------------------------------------------------
-🧨 6. Falta de validação de input (BUG CRÍTICO)
 
-createOrder(req.body.amount, req.body.description)
+🐞 BUG 3
+Incident ID: INC-003
 
-❌ Problema:
+Resumo: Inconsistência de mensagens de erro entre endpoints
+Tipo: Bug
 
-aceita:
+Test Case ID: CT08, CT12, CT15, CT18
+Requisito: US03, US04, US05, US06
 
-amount undefined
+Sistema: Plataforma Web
+Versão: 1.0.0
+Ambiente: QA
+Data: 29/04/2026
+Testador: Antonio Martins
 
-amount negativo
+Descrição:
+Mensagens de erro não são padronizadas (ex: “Pedido inválido”, “Pedido não encontrado”).
 
-description vazia
+Passos:
 
-✅ Futura Correção:
+Executar operações com ID inválido
+Comparar respostas
 
-if (!req.body.amount || req.body.amount <= 0) {
+Resultado Esperado:
+Padrão único (ex: { message: "Pedido não encontrado" })
 
-  return res.status(400).json({ error: "Amount inválido" })
-}
+Resultado Obtido:
+Strings diferentes e sem padrão JSON
+
+Severidade: Média
+Prioridade: Média
+Status: Open
+
+Evidências:
+
+respostas em texto simples
+ausência de padrão de erro
 
 -----------------------------------------------------------------------------------------------------------------
-🧨 7. Inconsistência de mensagens de erro
 
-Você usa:
+🐞 BUG 4
+Incident ID: INC-004
 
+Resumo: Endpoint de cancelamento não segue padrão REST consistente
+Tipo: Bug
+
+Test Case ID: CT13
+Requisito: US05 - Cancelamento
+
+Sistema: Plataforma Web
+Versão: 1.0.0
+Ambiente: QA
+Data: 29/04/2026
+Testador: Antonio Martins
+
+Descrição:
+Endpoint /orders/{id}/cancel quebra padrão REST comparado aos demais (/payments/{id}).
+
+Passos:
+
+Comparar endpoints
+
+Resultado Esperado:
+Padrão consistente (ex: /orders/{id}/cancel vs /orders/{id}/payment)
+
+Resultado Obtido:
+Mistura de padrões
+
+Severidade: Baixa
+Prioridade: Média
+Status: Open
+
+Evidências:
+
+inconsistência na API design
+
+-----------------------------------------------------------------------------------------------------------------
+
+🐞 BUG 5
+Incident ID: INC-005
+
+Resumo: Swagger não documenta respostas de erro (400, 401, 404)
+Tipo: Bug
+
+Test Case ID: TODOS
+Requisito: Todas US
+
+Sistema: Plataforma Web
+Versão: 1.0.0
+Ambiente: QA
+Data: 29/04/2026
+Testador: Antonio Martins
+
+Descrição:
+Swagger só documenta status 200, não cobre erros.
+
+Passos:
+
+Abrir /docs
+Ver endpoints
+
+Resultado Esperado:
+Responses 400, 401, 404 documentados
+
+Resultado Obtido:
+Somente 200 definido
+
+Severidade: Alta
+Prioridade: Alta
+Status: Open
+
+Evidências:
+
+contrato incompleto
+quebra contract testing
+
+-----------------------------------------------------------------------------------------------------------------
+
+🐞 BUG 6
+Incident ID: INC-006
+
+Resumo: Falta validação de Authorization no Swagger (Authorize button inconsistente)
+Tipo: Bug
+
+Test Case ID: CT05, CT20, CT23
+Requisito: US01
+
+Sistema: Plataforma Web
+Versão: 1.0.0
+Ambiente: QA
+Data: 29/04/2026
+Testador: Antonio Martins
+
+Descrição:
+Apesar do bearerAuth definido, não há padronização global.
+
+Passos:
+
+Acessar Swagger
+Testar endpoints
+
+Resultado Esperado:
+Autorização aplicada globalmente
+
+Resultado Obtido:
+Configuração repetida manualmente
+
+Severidade: Baixa
+Prioridade: Média
+Status: Open
+
+-----------------------------------------------------------------------------------------------------------------
+
+🐞 BUG 7
+Incident ID: INC-007
+
+Resumo: API retorna string em erro ao invés de JSON estruturado
+Tipo: Bug
+
+Test Case ID: CT08, CT12, CT14, CT17
+Requisito: Todas US
+
+Sistema: Plataforma Web
+Versão: 1.0.0
+Ambiente: QA
+Data: 29/04/2026
+Testador: Antonio Martins
+
+Descrição:
+Erros retornam texto simples (res.send) em vez de JSON.
+
+Passos:
+
+Forçar erro
+Ver resposta
+
+Resultado Esperado:
+
+{ "message": "erro" }
+
+Resultado Obtido:
 "Pedido não encontrado"
 
-"Pedido inválido"
-
-❌ Problema:
-
-quebra testes
-
-inconsistência de contrato
-
-✅ Padronizar:
-
-{ error: "ORDER_NOT_FOUND" }
-
------------------------------------------------------------------------------------------------------------------
-🧨 8. GET /orders não documenta erro 401
-
-Swagger:
-
-responses:
-  200:
-
-❌ Problema:
-
-rota exige auth
-
-mas Swagger não documenta 401
-
-✅ Futura Correção:
-
-401:
-  description: Não autorizado
-
------------------------------------------------------------------------------------------------------------------
-🧨 9. GET /orders/{id} retornando string (quebra contrato)
-
-Controller:
-
-if (!order) {
-
-  return res.status(404).send("Pedido não encontrado")
-
-}
-
-❌ Problema:
-
-retorna string
-
-não segue padrão JSON
-
-✅ Futura Correção:
-
-Padronizar resposta em JSON
-
-return res.status(404).json({
-  error: "ORDER_NOT_FOUND",
-  message: "Pedido não encontrado"
-})
+Severidade: Média
+Prioridade: Alta
+Status: Open
 
 -----------------------------------------------------------------------------------------------------------------
 
-🧨 10. Endpoint /orders duplicado no Swagger
+🐞 BUG 8
+Incident ID: INC-008
 
-Você tem dois blocos:
+Resumo: Falta validação de tipo de dados (amount pode ser string)
+Tipo: Bug
 
-/orders:
-  post:
+Test Case ID: CT06
+Requisito: US02
 
-❌ Problema:
+Sistema: Plataforma Web
+Versão: 1.0.0
+Ambiente: QA
+Data: 29/04/2026
+Testador: Antonio Martins
 
-swagger-jsdoc pode sobrescrever
+Descrição:
+API aceita qualquer tipo em amount.
 
-comportamento imprevisível
+Passos:
 
-✅ Futura Correção:
+POST /orders com "amount": "abc"
 
-Deixar UM ÚNICO BLOCO por path + método
+Resultado Esperado:
+400 erro de validação
 
-Exemplo correto:
+Resultado Obtido:
+Pedido criado
 
-/**
- * @swagger
- 
- * /orders:
- 
- *   post:
- 
- *    summary: Criar pedido
- 
- *    tags: [Orders]
- 
- *   get:
- 
- *    summary: Listar pedidos
- 
- *    tags: [Orders]
- 
- */
-
------------------------------------------------------------------------------------------------------------------
-🧨 11. Fluxo de negócio não protegido contra concorrência
-
-Ex:
-
-order.status = "CHECKOUT"
-
-❌ Problema:
-
-não há lock
-
-pode haver race condition
-
-✅ Futura Correção simples (já melhora muito)
-
-Adicionar validação + trava lógica:
-
-function checkout(order) {
-  if (!order) throw new Error("ORDER_NOT_FOUND")
-
-  if (order.status !== "CREATED") {
-    throw new Error("INVALID_STATE_TRANSITION")
-  }
-
-  order.status = "CHECKOUT"
-}
-
-💡 Melhor ainda (nível empresa)
-
-Adicionar campo de versão:
-
-order.version = (order.version || 0) + 1
-
------------------------------------------------------------------------------------------------------------------
-🧨 12. Banco em memória (limitação de teste)
-
-let orders = []
-
-❌ Problema:
-
-não reseta entre testes
-
-dependência entre cenários
-
-✅ Futura Correção (essencial para QA)
-
-Adicionar função de reset:
-
-function resetOrders() {
-  orders = []
-  idCounter = 1
-}
-
-Exportar:
-
-module.exports = {
-  createOrder,
-  getOrders,
-  getOrderById,
-  resetOrders
-}
-
-beforeEach(() => {
-  const db = require("../src/db/database")
-  db.resetOrders()
-})
-
------------------------------------------------------------------------------------------------------------------
-🧨 13. Endpoint de refund não valida estado no Swagger
-
-Você valida no código:
-
-if (order.status !== "CANCELLED")
-
-❌ Problema:
-
-Swagger não reflete isso
-
-✅ Futura Correção:
-/**
- * @swagger
- * /refunds/{id}:
- *   post:
- *     summary: Reembolsar pedido
- *     description: Só pode reembolsar pedidos com status CANCELLED
- *     tags: [Refunds]
- */
-💡 Melhor ainda:
-400:
-  description: Regra de negócio inválida
-  content:
-    application/json:
-      schema:
-        type: object
-        properties:
-          error:
-            type: string
-            example: INVALID_STATE_TRANSITION
-
-
------------------------------------------------------------------------------------------------------------------
-🧨 14. Falta de exemplos de erro no Swagger
-
-Hoje só tem:
-
-200:
-
-❌ Problema:
-
-contract test não cobre erro
-
-documentação incompleta
-
-✅ Futura Correção completa:
-
-responses:
-
-  200:
-
-    description: Sucesso
-
-  400:
-
-    description: Erro de validação
-
-    content:
-
-      application/json:
-
-        schema:
-
-          type: object
-
-          properties:
-
-            error:
-
-              type: string
-
-              example: INVALID_STATE
-
-  404:
-
-    description: Pedido não encontrado
-
-    content:
-
-      application/json:
-
-        schema:
-
-          type: object
-
-          properties:
-
-            error:
-
-              type: string
-
-              example: ORDER_NOT_FOUND
-
------------------------------------------------------------------------------------------------------------------
-
-🧨 15. Auth middleware não documentado corretamente
-
-Você usa:
-
-security:
-  - bearerAuth: []
-
-Mas não documenta respostas:
-
-401
-
-403
-
-✅ Futura Correção:
-responses:
-  200:
-    description: OK
-  401:
-    description: Token inválido ou ausente
-  403:
-    description: Acesso negado
-💡 Melhor ainda:
-401:
-  description: Não autorizado
-  content:
-    application/json:
-      schema:
-        type: object
-        properties:
-          error:
-            type: string
-            example: UNAUTHORIZED
-
------------------------------------------------------------------------------------------------------------------
-🧠 RESUMO DOS PRINCIPAIS PROBLEMAS</h1>
-
-Tipo | Problema
--- | --
-
-Arquitetura | app.listen no app.js
-
-Swagger | falta de required
-
-Contrato | erro retornando string
-
-API | status HTTP incorreto
-
-QA | falta de validação
-
-Teste | banco não isolado
-
-Documentação | endpoints incompletos
-
------------------------------------------------------------------------------------------------------------------
-
-🚀 NÍVEL PROFISSIONAL (O QUE VOCÊ JÁ TEM)</h1>
-
-✔ Fluxo completo (CRUD + estado)
-
-✔ JWT
-
-✔ Swagger
-
-✔ separação controller/service
-
-✔ base perfeita para contract test
+Severidade: Alta
+Prioridade: Alta
+Status: Open
