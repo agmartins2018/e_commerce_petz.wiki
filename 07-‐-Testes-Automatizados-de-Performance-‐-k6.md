@@ -115,17 +115,15 @@ k6 run k6/orders.test.js
 ```
 ## 🧾 Relatorios
 
-<img width="1853" height="573" alt="image" src="https://github.com/user-attachments/assets/b1cd905a-7803-4208-af31-0daff40a0b2f" />
+<img width="1892" height="884" alt="image" src="https://github.com/user-attachments/assets/119e9725-c004-4d52-a934-245100a8476e" />
 
-<img width="1853" height="573" alt="image" src="https://github.com/user-attachments/assets/4f8baac1-0a1b-4072-a8c0-2b96d0c6fec3" />
+<img width="1884" height="884" alt="image" src="https://github.com/user-attachments/assets/f96b356f-3d68-4dd5-9aa1-f82370c53eaa" />
 
-<img width="1853" height="573" alt="image" src="https://github.com/user-attachments/assets/be574d37-7f41-4173-8731-30c27fb5679f" />
+<img width="1887" height="884" alt="image" src="https://github.com/user-attachments/assets/088afcc8-a578-4d05-a445-c56d56453294" />
 
-<img width="1853" height="573" alt="image" src="https://github.com/user-attachments/assets/98cc7f90-4b0d-42b6-b75e-77c3c7c993bf" />
+<img width="1885" height="884" alt="image" src="https://github.com/user-attachments/assets/0e2f9099-a851-4af9-a999-b615be765498" />
 
-<img width="1853" height="573" alt="image" src="https://github.com/user-attachments/assets/1195c1aa-1fea-4ed3-af61-f63c04339d3d" />
-
-<img width="1853" height="573" alt="image" src="https://github.com/user-attachments/assets/da4be480-19a9-41b6-a884-92ab4742a80d" />
+<img width="1875" height="884" alt="image" src="https://github.com/user-attachments/assets/7e3f7d60-35e1-434c-8414-2592bce74bf7" />
 
 
 ---
