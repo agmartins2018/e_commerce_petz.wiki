@@ -95,9 +95,7 @@ Validação completa do fluxo:
 
 📁 Estrutura
 
-cypress/e2e/E_commerce/
-
-<img width="927" height="258" alt="image" src="https://github.com/user-attachments/assets/784e29cb-1fd9-4aaf-beb5-1e5834da33e6" />
+<img width="1386" height="205" alt="image" src="https://github.com/user-attachments/assets/50f85702-9834-4a35-b855-15b570dba3d4" />
 
 ---
 
@@ -120,7 +118,7 @@ Validar:
 
 📁 Estrutura
 
-performance/
+k6/
 
  ├── login.test.js
 
