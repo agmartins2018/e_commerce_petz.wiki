@@ -9,7 +9,7 @@ API        | Cypress         | Fluxo E2E
 Contract   | Swagger/Postman | Validar Swagger
 Integração | Cypress         | Validar endpoints
 
-<hr><h2>📂 7. Organização dos Testes</h2><pre><code class="language-text">tests/E_commerce/
+<hr><h2>📂 7. Organização dos Testes</h2><pre><code class="language-text">tests/cypress/e2e/E_commerce/
  ├── authentication/
  │    └── auth.test.cy.js
  ├── e2e/
