@@ -40,12 +40,16 @@ Reembolso | Pedido deve estar CANCELLED
   "message": "Pedido não pode ir para checkout"
 }
 </code></pre><p>Status HTTP comuns:</p><ul><li><p><code inline="">200</code> OK</p></li><li><p><code inline="">400</code> Regra de negócio inválida</p></li><li><p><code inline="">401</code> Não autorizado</p></li><li><p><code inline="">404</code> Não encontrado</p></li></ul><hr><h2>🧪 Testabilidade (QA)</h2><p>A API foi projetada para suportar:</p><ul><li><p>Testes automatizados com Cypress</p></li><li>Validação baseada em Swagger</p></li></ul><hr><h2>📁 Estrutura da API</h2><pre><code>src/
- ├── controllers/
- ├── routes/
- ├── services/
- ├── db/
  ├── config/
  │    └── swagger.js
+ ├── controllers/
+ ├── db/
+ ├── middleware/
+ ├── routes/
+ ├── services/
+tests/
+ ├── cypresss/
+ ├── k6/
 </code></pre><hr><h2>📌 Observações Técnicas</h2><ul><li><p>Banco em memória (array)</p></li><li><p>JWT simples para autenticação</p></li><li><p>Swagger gerado com <code inline="">swagger-jsdoc</code></p></li><li><p>UI com <code inline="">swagger-ui-express</code></p></li></ul><hr><h2></body></html><!--EndFragment-->
 </body>
 </html>
