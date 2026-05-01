@@ -111,8 +111,22 @@ export default function () {
 ## 📈 Exemplo de Execução
 
 ```bash
-k6 run performance/orders.test.js
+k6 run k6/orders.test.js
 ```
+## 🧾 Relatorios
+
+<img width="1853" height="573" alt="image" src="https://github.com/user-attachments/assets/b1cd905a-7803-4208-af31-0daff40a0b2f" />
+
+<img width="1853" height="573" alt="image" src="https://github.com/user-attachments/assets/4f8baac1-0a1b-4072-a8c0-2b96d0c6fec3" />
+
+<img width="1853" height="573" alt="image" src="https://github.com/user-attachments/assets/be574d37-7f41-4173-8731-30c27fb5679f" />
+
+<img width="1853" height="573" alt="image" src="https://github.com/user-attachments/assets/98cc7f90-4b0d-42b6-b75e-77c3c7c993bf" />
+
+<img width="1853" height="573" alt="image" src="https://github.com/user-attachments/assets/1195c1aa-1fea-4ed3-af61-f63c04339d3d" />
+
+<img width="1853" height="573" alt="image" src="https://github.com/user-attachments/assets/da4be480-19a9-41b6-a884-92ab4742a80d" />
+
 
 ---
 
