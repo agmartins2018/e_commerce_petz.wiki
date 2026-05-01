@@ -115,7 +115,7 @@ k6 run k6/orders.test.js
 ```
 ## 🧾 Relatorios
 
-<img width="1892" height="884" alt="image" src="https://github.com/user-attachments/assets/119e9725-c004-4d52-a934-245100a8476e" />
+<img width="1992" height="884" alt="image" src="https://github.com/user-attachments/assets/119e9725-c004-4d52-a934-245100a8476e" />
 
 <img width="1884" height="884" alt="image" src="https://github.com/user-attachments/assets/f96b356f-3d68-4dd5-9aa1-f82370c53eaa" />
 
