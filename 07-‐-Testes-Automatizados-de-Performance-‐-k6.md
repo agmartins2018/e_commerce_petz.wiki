@@ -118,7 +118,7 @@ k6 run k6/orders.test.js
 <img width="1892" height="884" alt="image" src="https://github.com/user-attachments/assets/119e9725-c004-4d52-a934-245100a8476e" />
 
 Relatório Completo:
-[📊 Ver Relatório](https://agmartins2018.github.io/e_commerce_petz/Relatorio_performance.html)
+[📊 Visualizar](https://agmartins2018.github.io/e_commerce_petz/Relatorio_performance.html)
 
 ---
 
