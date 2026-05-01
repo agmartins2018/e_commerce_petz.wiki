@@ -33,7 +33,7 @@ docker run -i grafana/k6 run - <script.js
 ## 📁 Estrutura de Testes
 
 ```
-performance/
+k6/
  ├── login.test.js
  ├── orders.test.js
 ```
