@@ -257,9 +257,13 @@ Este projeto entrega algo que o mercado busca fortemente:
 **🔥 Diferenciais**
 
 ✔ API + QA completo (não só backend)
+
 ✔ Contract Testing integrado
+
 ✔ Performance Testing com k6
+
 ✔ Arquitetura baseada em boas práticas
+
 ✔ Simulação real de fluxo de e-commerce
 
 ---
@@ -269,8 +273,11 @@ Este projeto entrega algo que o mercado busca fortemente:
 Esse projeto demonstra:
 
 * Maturidade em QA
+
 * Conhecimento de automação moderna
+
 * Experiência com APIs REST
+
 * Capacidade de trabalhar com qualidade em escala
 
 ---
@@ -278,9 +285,13 @@ Esse projeto demonstra:
 ## 🚀 Possíveis evoluções
 
 * Integração com CI/CD (GitHub Actions)
+
 * Testes em pipeline automatizado
+
 * Monitoramento (Grafana + k6)
+
 * Banco de dados real (PostgreSQL)
+
 * Testes de segurança
 
 ---
