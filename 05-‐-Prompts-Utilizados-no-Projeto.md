@@ -115,16 +115,6 @@ Ajuste de fluxo de estados
 
 ---
 
-## 🧩 Prompt – Integração com Robot Framework (MCP)
-mcp + robotframework + testes automatizados
-
-👉 Resultado:
-
-Ideia de mini framework QA
-Integração IA + automação
-
----
-
 ## 🚀 Conclusão
 
 Este projeto foi construído utilizando prompts iterativos com foco em:
