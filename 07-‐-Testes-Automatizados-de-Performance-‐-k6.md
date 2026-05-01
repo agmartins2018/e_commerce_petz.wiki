@@ -112,6 +112,9 @@ export default function () {
 
 ```bash
 k6 run k6/orders.test.js
+
+k6 run --out web-dashboard=export=Relatorio_performance.html k6/orders.test.js
+
 ```
 ## 🧾 Relatorios
 
