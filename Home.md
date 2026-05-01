@@ -95,7 +95,7 @@ Validação completa do fluxo:
 
 📁 Estrutura
 
-<img width="1386" height="205" alt="image" src="https://github.com/user-attachments/assets/50f85702-9834-4a35-b855-15b570dba3d4" />
+<img width="1137" height="201" alt="image" src="https://github.com/user-attachments/assets/a6309932-2162-400e-8474-2b862d8df888" />
 
 ---
 
