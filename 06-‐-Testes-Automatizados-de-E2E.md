@@ -43,11 +43,11 @@ npx cypress open
 
 ```bash
 cypress/
- ├── e2e/
+ ├── tests/E_commerce/authentication/
  │    ├── auth.cy.js
+ ├── tests/e2e/
  │    ├── orders.cy.js
  │    ├── refunds.cy.js
- │
  ├── support/
  │    ├── commands.js
  │    ├── e2e.js
@@ -262,7 +262,3 @@ npx cypress open
 ```
 
 ---
-
-## 👨‍💻 Autor
-
-Projeto desenvolvido para fins de estudo e evolução em QA Automation.
