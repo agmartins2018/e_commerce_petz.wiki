@@ -260,5 +260,9 @@ ou modo interativo:
 ```bash
 npx cypress open
 ```
+## 📌 Relatório de Execução dos Testes
+
+<img width="1906" height="1021" alt="image" src="https://github.com/user-attachments/assets/37c85aaa-0023-45c4-9532-502c35ad231c" />
+
 
 ---
